@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MeuAdvogado — seu processo em linguagem simples</title>
+<meta name="description" content="Acompanhe seu processo judicial em linguagem simples: andamento do tribunal, prazos, documentos e financeiro.">
+<meta name="theme-color" content="#12263a">
+<style>
+:root{--navy:#12263a;--navy2:#1b3a56;--gold:#c9a227;--bg:#f4f6f9;--card:#fff;--ink:#16222e;--mut:#5b6b7a;--line:#dfe6ee;--ok:#1e7d4f;--warn:#b3261e;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 16px 14px}
+.brand{display:flex;align-items:center;gap:12px;max-width:960px;margin:0 auto}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.brand h1{font-size:22px;letter-spacing:.2px}
+.brand p{font-size:13px;opacity:.85}
+.switch{max-width:960px;margin:14px auto 0;display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.switch button{flex:1;border:0;background:transparent;color:#fff;padding:10px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+.switch button.on{background:#fff;color:var(--navy)}
+main{max-width:960px;margin:0 auto;padding:16px 14px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(18,38,58,.06)}
+.card h2{font-size:18px;margin-bottom:8px}
+.card h3{font-size:15px;margin-bottom:6px}
+.mut{color:var(--mut);font-size:14px;line-height:1.5}
+.big{font-size:17px;line-height:1.55}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;width:100%;margin-top:14px}
+.btn.gold{background:var(--gold);color:#1c1602}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.small{width:auto;padding:9px 14px;font-size:14px;margin-top:0}
+.btn:disabled{opacity:.55;cursor:wait}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e8f2ec;color:var(--ok)}
+.pill.warn{background:#fdecea;color:var(--warn)}
+.pill.info{background:#e7eef7;color:var(--navy2)}
+.timeline{list-style:none;margin-top:8px}
+.timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:7px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:2px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.timeline .when{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.timeline .what{font-size:15px;font-weight:600;line-height:1.4;margin-top:2px}
+.timeline .plain{font-size:14px;color:var(--mut);line-height:1.5;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{font-size:26px;display:block;color:var(--navy)}
+.stat span{font-size:13px;color:var(--mut)}
+.empty{text-align:center;padding:26px 12px;color:var(--mut)}
+.empty .ico{font-size:36px;display:block;margin-bottom:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 7px;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer}
+nav.tabs button .ico{display:block;font-size:20px;margin-bottom:2px}
+nav.tabs button.on{color:var(--navy)}
+nav.tabs button.on .ico{transform:translateY(-1px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.msg{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;font-size:15px;line-height:1.45;clear:both}
+.msg.me{background:var(--navy);color:#fff;float:right;border-bottom-right-radius:4px}
+.msg.them{background:#e9eef4;float:left;border-bottom-left-radius:4px}
+.notice{background:#fff8e1;border:1px solid #f0dfa0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px}
+.err{background:#fdecea;border-color:#f3c2bf}
+.hide{display:none!important}
+footer{max-width:960px;margin:0 auto;padding:0 16px 110px;color:var(--mut);font-size:12px;line-height:1.6}
+@media(min-width:720px){.btn{width:auto}.btn.full{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">⚖️</div>
+    <div><h1>MeuAdvogado</h1><p>Seu processo em linguagem simples</p></div>
+  </div>
+  <div class="switch" role="tablist">
+    <button id="sw-cliente" class="on" onclick="setView('cliente')">📱 Cliente</button>
+    <button id="sw-escritorio" onclick="setView('escritorio')">💼 Escritório</button>
+  </div>
+</header>
+
+<main>
+  <div id="alert"></div>
+
+  <!-- ===== CLIENTE ===== -->
+  <section id="view-cliente">
+    <div id="cliente-sem-processo" class="card">
+      <h2>Vamos encontrar seu processo</h2>
+      <p class="mut">Digite o número do processo (formato CNJ). Ele fica salvo <b>só neste aparelho</b> — ninguém mais vê. O andamento é consultado na base pública do CNJ (DataJud).</p>
+      <label for="cnj">Número do processo</label>
+      <input id="cnj" inputmode="numeric" placeholder="0000000-00.0000.0.00.0000" autocomplete="off">
+      <label for="tribunal">Tribunal</label>
+      <select id="tribunal">
+        <option value="api_publica_trt10">TRT10 — Justiça do Trabalho (DF/TO)</option>
+        <option value="api_publica_tjdft">TJDFT — Justiça comum do DF</option>
+        <option value="api_publica_trf1">TRF1 — Justiça Federal (DF)</option>
+        <option value="api_publica_tst">TST — Tribunal Superior do Trabalho</option>
+        <option value="api_publica_stj">STJ — Superior Tribunal de Justiça</option>
+        <option value="api_publica_trt2">TRT2 — Trabalho (SP capital)</option>
+        <option value="api_publica_trt15">TRT15 — Trabalho (Campinas/SP)</option>
+        <option value="api_publica_tjsp">TJSP — Justiça comum de SP</option>
+        <option value="api_publica_tjrj">TJRJ — Justiça comum do RJ</option>
+        <option value="api_publica_tjmg">TJMG — Justiça comum de MG</option>
+        <option value="api_publica_tjgo">TJGO — Justiça comum de GO</option>
+      </select>
+      <button class="btn gold full" id="btn-buscar" onclick="buscarProcesso()">🔎 Buscar meu processo</button>
+      <p class="mut" style="margin-top:10px">Não sabe o número? Ele está no e-mail ou documento que seu advogado enviou.</p>
+    </div>
+
+    <div id="cliente-com-processo" class="hide">
+      <div class="card">
+        <span class="pill" id="c-status">Em andamento</span>
+        <h2 id="c-titulo" style="margin-top:8px">Seu processo</h2>
+        <p class="mut" id="c-numero"></p>
+        <p class="big" id="c-resumo" style="margin-top:10px"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn small" id="btn-atualizar" onclick="atualizar()">↻ Atualizar andamento</button>
+          <button class="btn small ghost" onclick="trocarProcesso()">Trocar processo</button>
+        </div>
+        <p class="mut" id="c-atualizado" style="margin-top:10px;font-size:12px"></p>
+      </div>
+
+      <div class="tabpage" data-tab="processo">
+        <div class="card"><h2>📜 Linha do tempo</h2><p class="mut">Do mais recente para o mais antigo, traduzido para português claro.</p>
+          <ul class="timeline" id="c-timeline"></ul>
+          <button class="btn ghost full hide" id="btn-mais" onclick="mostrarMais()">Mostrar movimentações anteriores</button>
+        </div>
+      </div>
+
+      <div class="tabpage hide" data-tab="prazos">
+        <div class="card"><h2>📅 Prazos e audiências</h2><div id="c-prazos"></div></div>
+      </div>
+
+      <div class="tabpage hide" data-tab="documentos">
+        <div class="card"><h2>📎 Documentos</h2>
+          <p class="mut">Envie foto ou arquivo para o escritório. Nesta versão, fica guardado neste aparelho.</p>
+          <label for="doc-input">Adicionar documento</label>
+          <input type="file" id="doc-input" accept="image/*,.pdf" onchange="addDoc(this)">
+          <div id="c-docs"></div>
+        </div>
+      </div>
+
+      <div class="tabpage hide" data-tab="financeiro">
+        <div class="card"><h2>💰 Financeiro</h2><div id="c-fin"></div></div>
+      </div>
+
+      <div class="tabpage hide" data-tab="chat">
+        <div class="card"><h2>💬 Falar com o escritório</h2>
+          <div id="c-chat"></div>
+          <div style="clear:both"></div>
+          <label for="chat-input">Sua mensagem</label>
+          <textarea id="chat-input" rows="2" placeholder="Escreva aqui…"></textarea>
+          <button class="btn full" onclick="sendChat()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ESCRITÓRIO ===== -->
+  <section id="view-escritorio" class="hide">
+    <div class="grid" style="margin-bottom:14px">
+      <div class="stat"><b id="e-total">0</b><span>processos acompanhados</span></div>
+      <div class="stat"><b id="e-movs">0</b><span>movimentações registradas</span></div>
+      <div class="stat"><b id="e-prazos">0</b><span>prazos próximos</span></div>
+    </div>
+    <div class="card">
+      <h2>Painel do escritório</h2>
+      <p class="mut">Cadastre um processo pelo número CNJ para buscar o andamento no DataJud/CNJ. Os dados ficam neste navegador; para vários clientes com login individual, a próxima etapa é ligar um banco de dados com contas separadas.</p>
+      <label for="e-cnj">Número do processo (CNJ)</label>
+      <input id="e-cnj" inputmode="numeric" placeholder="0000000-00.0000.0.00.0000" autocomplete="off">
+      <label for="e-tribunal">Tribunal</label>
+      <select id="e-tribunal"></select>
+      <button class="btn gold full" id="e-btn" onclick="buscarEscritorio()">Cadastrar e buscar andamento</button>
+    </div>
+    <div class="card"><h2>Processos</h2><div id="e-lista"></div></div>
+    <div class="card"><h2>📲 Instalar no celular do cliente</h2>
+      <p class="mut">Envie o link desta página para o cliente. No celular, ele abre o link e toca em “Adicionar à tela inicial” no navegador — vira um ícone como aplicativo, sempre atualizado.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Protótipo MeuAdvogado. Andamento consultado na base pública DataJud/CNJ; pode haver defasagem em relação ao tribunal.
+  As explicações em linguagem simples são um resumo de apoio e não substituem a orientação do seu advogado.
+  O número do processo fica salvo só neste aparelho; a consulta ao CNJ passa por este site sem ficar guardada nele.
+</footer>
+
+<nav class="tabs" id="tabs">
+  <button class="on" data-go="processo" onclick="goTab('processo')"><span class="ico">⚖️</span>Processo</button>
+  <button data-go="prazos" onclick="goTab('prazos')"><span class="ico">📅</span>Prazos</button>
+  <button data-go="documentos" onclick="goTab('documentos')"><span class="ico">📎</span>Documentos</button>
+  <button data-go="financeiro" onclick="goTab('financeiro')"><span class="ico">💰</span>Financeiro</button>
+  <button data-go="chat" onclick="goTab('chat')"><span class="ico">💬</span>Chat</button>
+</nav>
+
+<script>
+"use strict";
+const LS = { caso:"meuadvogado.caso", docs:"meuadvogado.docs", chat:"meuadvogado.chat", fin:"meuadvogado.fin" };
+let caso = load(LS.caso), mostrar = 15;
+
+function load(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtData(iso){ if(!iso) return ""; const d=new Date(iso); return isNaN(d)?"":d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}); }
+function fmtCNJ(n){ const d=String(n||"").replace(/\D/g,""); return d.length===20 ? d.replace(/(\d{7})(\d{2})(\d{4})(\d)(\d{2})(\d{4})/,"$1-$2.$3.$4.$5.$6") : n; }
+function alertBox(msg, err){
+  document.getElementById("alert").innerHTML = msg ? '<div class="notice'+(err?" err":"")+'">'+esc(msg)+'</div>' : "";
+  if(msg) window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const TRADUCOES = [
+ [/decurso de prazo/i,"Um prazo terminou. O processo segue para a próxima etapa; seu advogado acompanha se algo precisa ser feito."],
+ [/publica[cç][aã]o.*di[aá]rio|di[aá]rio.*justi[cç]a/i,"Uma decisão ou aviso do processo foi publicado oficialmente. É a partir dessa publicação que os prazos começam a contar."],
+ [/conclusos|conclus[aã]o/i,"O processo foi entregue ao juiz para ele analisar e decidir o próximo passo."],
+ [/despacho/i,"O juiz deu uma ordem de andamento no processo (não é a decisão final)."],
+ [/decis[aã]o/i,"O juiz decidiu alguma questão do processo."],
+ [/senten[cç]a/i,"Saiu a sentença: a decisão principal do juiz sobre o caso."],
+ [/audi[eê]ncia/i,"Foi marcada ou realizada uma audiência."],
+ [/cita[cç][aã]o|intima[cç][aã]o/i,"Uma das partes foi avisada oficialmente sobre algo do processo."],
+ [/juntada|peti[cç][aã]o/i,"Um documento ou pedido foi anexado ao processo."],
+ [/expedi[cç][aã]o.*alvar[aá]|alvar[aá]/i,"Foi expedido um alvará, documento que geralmente libera um valor."],
+ [/arquivamento|arquivado/i,"O processo foi arquivado (encerrado ou pausado no arquivo)."],
+ [/recurso|apela[cç][aã]o|agravo/i,"Uma das partes recorreu: pediu revisão de uma decisão."],
+ [/tr[aâ]nsito em julgado/i,"A decisão se tornou definitiva, sem mais recurso."],
+ [/execu[cç][aã]o|penhora/i,"Fase de cobrança/cumprimento do que foi decidido."],
+ [/distribui[cç][aã]o/i,"O processo entrou no tribunal e foi distribuído para uma vara."],
+ [/remessa|carga/i,"O processo foi enviado para outro setor ou órgão analisar."],
+ [/certid[aã]o/i,"Foi emitida uma certidão, um registro oficial de algo que aconteceu no processo."]
+];
+function traduzir(nome){
+  for(const [re,txt] of TRADUCOES) if(re.test(nome||"")) return txt;
+  return "Movimentação registrada pelo tribunal. Seu advogado pode explicar o detalhe.";
+}
+
+async function consultarDataJud(numero, tribunal){
+  const digitos = String(numero||"").replace(/\D/g,"");
+  if(digitos.length !== 20) throw new Error("O número precisa ter 20 dígitos, no formato CNJ. Confira e tente de novo.");
+  const resp = await fetch("/api/datajud", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ numero: digitos, tribunal })
+  });
+  if(!resp.ok) throw new Error("O tribunal não respondeu agora (erro " + resp.status + "). Tente novamente em alguns minutos.");
+  const json = await resp.json();
+  const hit = json && json.hits && json.hits.hits && json.hits.hits[0];
+  if(!hit) throw new Error("Não encontrei esse processo nesse tribunal. Confira o número e o tribunal escolhido.");
+  const s = hit._source || {};
+  const movs = (s.movimentos || []).map(m => ({ nome:m.nome || "Movimentação", data:m.dataHora || null }))
+    .sort((a,b)=> new Date(b.data||0) - new Date(a.data||0));
+  return {
+    numero: digitos, tribunal,
+    classe: (s.classe && s.classe.nome) || "Processo",
+    orgao: (s.orgaoJulgador && s.orgaoJulgador.nome) || "",
+    assuntos: (s.assuntos || []).map(a=>a.nome).filter(Boolean),
+    ajuizamento: s.dataAjuizamento || null,
+    atualizadoEm: new Date().toISOString(),
+    movimentos: movs
+  };
+}
+
+async function buscarProcesso(){
+  const btn = document.getElementById("btn-buscar");
+  btn.disabled = true; btn.textContent = "Buscando no tribunal…"; alertBox("");
+  try{
+    caso = await consultarDataJud(document.getElementById("cnj").value, document.getElementById("tribunal").value);
+    save(LS.caso, caso); mostrar = 15; render();
+  }catch(e){ alertBox(e.message || "Não foi possível buscar agora.", true); }
+  btn.disabled = false; btn.textContent = "🔎 Buscar meu processo";
+}
+async function atualizar(){
+  if(!caso) return;
+  const btn = document.getElementById("btn-atualizar");
+  btn.disabled = true; btn.textContent = "Atualizando…"; alertBox("");
+  try{
+    const novo = await consultarDataJud(caso.numero, caso.tribunal);
+    const antes = caso.movimentos.length;
+    caso = novo; save(LS.caso, caso); render();
+    alertBox(caso.movimentos.length > antes ? "Seu processo andou: há movimentação nova. 🎉" : "Atualizado. Nenhuma movimentação nova por enquanto.");
+  }catch(e){ alertBox(e.message || "Não foi possível atualizar agora.", true); }
+  btn.disabled = false; btn.textContent = "↻ Atualizar andamento";
+}
+function trocarProcesso(){
+  if(!confirm("Remover o processo salvo neste aparelho?")) return;
+  caso = null; localStorage.removeItem(LS.caso); render();
+}
+function mostrarMais(){ mostrar += 25; renderTimeline(); }
+
+function render(){
+  const tem = !!caso;
+  document.getElementById("cliente-sem-processo").classList.toggle("hide", tem);
+  document.getElementById("cliente-com-processo").classList.toggle("hide", !tem);
+  document.getElementById("tabs").style.display = tem ? "flex" : "none";
+  if(tem){
+    document.getElementById("c-titulo").textContent = caso.classe;
+    document.getElementById("c-numero").textContent = "Processo " + fmtCNJ(caso.numero) + (caso.orgao ? " · " + caso.orgao : "");
+    const ultima = caso.movimentos[0];
+    document.getElementById("c-resumo").textContent = ultima
+      ? "Última movimentação em " + fmtData(ultima.data) + ": " + ultima.nome + ". " + traduzir(ultima.nome)
+      : "Ainda não há movimentações registradas na base do CNJ.";
+    document.getElementById("c-atualizado").textContent = "Consultado em " + new Date(caso.atualizadoEm).toLocaleString("pt-BR") + " · fonte: DataJud/CNJ";
+    renderTimeline(); renderPrazos();
+  }
+  renderDocs(); renderFin(); renderChat(); renderEscritorio();
+}
+function renderTimeline(){
+  if(!caso) return;
+  const ul = document.getElementById("c-timeline");
+  ul.innerHTML = caso.movimentos.slice(0, mostrar).map(m =>
+    '<li><div class="when">' + esc(fmtData(m.data)) + '</div><div class="what">' + esc(m.nome) + '</div><div class="plain">' + esc(traduzir(m.nome)) + '</div></li>'
+  ).join("") || '<li><div class="plain">Nenhuma movimentação registrada ainda.</div></li>';
+  document.getElementById("btn-mais").classList.toggle("hide", caso.movimentos.length <= mostrar);
+}
+function renderPrazos(){
+  const el = document.getElementById("c-prazos");
+  const aud = (caso ? caso.movimentos : []).filter(m => /audi[eê]ncia/i.test(m.nome));
+  el.innerHTML = aud.length
+    ? aud.slice(0,5).map(m => '<div class="row"><div><b>'+esc(m.nome)+'</b><div class="mut">'+esc(fmtData(m.data))+'</div></div><span class="pill info">audiência</span></div>').join("")
+    : '<div class="empty"><span class="ico">📅</span>Nenhuma audiência ou prazo futuro registrado aqui.<br>Quando o escritório marcar, aparece nesta tela.</div>';
+}
+function renderDocs(){
+  const docs = load(LS.docs) || [];
+  document.getElementById("c-docs").innerHTML = docs.length
+    ? docs.map((d,i)=>'<div class="row"><div><b>'+esc(d.nome)+'</b><div class="mut">'+esc(d.quando)+'</div></div><button class="btn small ghost" onclick="delDoc('+i+')">Remover</button></div>').join("")
+    : '<div class="empty"><span class="ico">📎</span>Nenhum documento enviado ainda.</div>';
+}
+function addDoc(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const docs = load(LS.docs) || [];
+  docs.unshift({ nome:f.name, quando:new Date().toLocaleString("pt-BR") });
+  save(LS.docs, docs); input.value=""; renderDocs();
+  alertBox("Documento registrado neste aparelho. Para o escritório receber de verdade, ligue o banco de dados na próxima etapa.");
+}
+function delDoc(i){ const docs = load(LS.docs)||[]; docs.splice(i,1); save(LS.docs,docs); renderDocs(); }
+function renderFin(){
+  const fin = load(LS.fin) || [];
+  document.getElementById("c-fin").innerHTML = fin.length
+    ? fin.map(f=>'<div class="row"><div><b>'+esc(f.desc)+'</b><div class="mut">'+esc(f.venc)+'</div></div><b>'+esc(f.valor)+'</b></div>').join("")
+    : '<div class="empty"><span class="ico">💰</span>Nenhum valor lançado ainda.<br>Honorários e custas aparecem aqui quando o escritório lançar.</div>';
+}
+function renderChat(){
+  const msgs = load(LS.chat) || [];
+  document.getElementById("c-chat").innerHTML = msgs.length
+    ? msgs.map(m=>'<div class="msg '+(m.de==="me"?"me":"them")+'">'+esc(m.texto)+'</div>').join("")
+    : '<div class="empty"><span class="ico">💬</span>Nenhuma mensagem ainda. Escreva para o escritório abaixo.</div>';
+}
+function sendChat(){
+  const ta = document.getElementById("chat-input");
+  const texto = ta.value.trim(); if(!texto) return;
+  const msgs = load(LS.chat) || [];
+  msgs.push({ de:"me", texto }); save(LS.chat, msgs); ta.value=""; renderChat();
+}
+function renderEscritorio(){
+  document.getElementById("e-total").textContent = caso ? 1 : 0;
+  document.getElementById("e-movs").textContent = caso ? caso.movimentos.length : 0;
+  document.getElementById("e-prazos").textContent = caso ? caso.movimentos.filter(m=>/audi[eê]ncia/i.test(m.nome)).length : 0;
+  document.getElementById("e-lista").innerHTML = caso
+    ? '<div class="row"><div><b>'+esc(caso.classe)+'</b><div class="mut">'+esc(fmtCNJ(caso.numero))+(caso.orgao?" · "+esc(caso.orgao):"")+'</div><div class="mut">Última: '+esc(caso.movimentos[0]?caso.movimentos[0].nome:"—")+'</div></div><span class="pill">ativo</span></div>'
+    : '<div class="empty"><span class="ico">💼</span>Nenhum processo cadastrado neste navegador ainda.</div>';
+}
+async function buscarEscritorio(){
+  const btn = document.getElementById("e-btn");
+  btn.disabled = true; btn.textContent = "Buscando…"; alertBox("");
+  try{
+    caso = await consultarDataJud(document.getElementById("e-cnj").value, document.getElementById("e-tribunal").value);
+    save(LS.caso, caso); mostrar = 15; render();
+    alertBox("Processo cadastrado e andamento carregado: " + caso.movimentos.length + " movimentações.");
+  }catch(e){ alertBox(e.message || "Não foi possível buscar agora.", true); }
+  btn.disabled = false; btn.textContent = "Cadastrar e buscar andamento";
+}
+function setView(v){
+  document.getElementById("view-cliente").classList.toggle("hide", v!=="cliente");
+  document.getElementById("view-escritorio").classList.toggle("hide", v!=="escritorio");
+  document.getElementById("sw-cliente").classList.toggle("on", v==="cliente");
+  document.getElementById("sw-escritorio").classList.toggle("on", v==="escritorio");
+  document.getElementById("tabs").style.display = (v==="cliente" && caso) ? "flex" : "none";
+}
+function goTab(t){
+  document.querySelectorAll(".tabpage").forEach(p=>p.classList.toggle("hide", p.dataset.tab!==t));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on", b.dataset.go===t));
+}
+document.getElementById("e-tribunal").innerHTML = document.getElementById("tribunal").innerHTML;
+render();
+</script>
+</body>
+</html>
